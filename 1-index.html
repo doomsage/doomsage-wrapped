@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Doomsage Wrapped 2026</title>
+<meta name="description" content="A story of everything Kunal Dewangan built in 2026.">
+<meta property="og:title" content="Doomsage Wrapped 2026">
+<meta property="og:description" content="A story of everything Kunal Dewangan built in 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D4AF37;--gold2:#f3d77a;--cream:#F8F8D4;--bg:#000;--mut:#9b9577}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 40% at 50% 8%,rgba(212,175,55,.16),transparent 70%),radial-gradient(70% 50% at 50% 110%,rgba(212,175,55,.12),transparent 70%)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .8s ease,visibility .8s}
+#intro.done{opacity:0;visibility:hidden}
+#intro svg{width:150px;height:150px}
+#intro circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:440;stroke-dashoffset:440;animation:draw 1.8s ease forwards}
+#intro .d{font-family:Fraunces,serif;font-weight:800;font-size:58px;fill:var(--cream);opacity:0;animation:fade .8s 1s forwards}
+#intro .t{letter-spacing:.5em;font-size:12px;color:var(--gold);opacity:0;animation:fade .8s 1.4s forwards;padding-left:.5em}
+#intro .y{font-family:Fraunces,serif;font-size:15px;color:var(--mut);opacity:0;animation:fade .8s 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+/* stories */
+#app{position:fixed;inset:0;z-index:5;display:flex;justify-content:center}
+#stage{position:relative;width:100%;max-width:520px;height:100%}
+#bars{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:14px;right:14px;display:flex;gap:4px;z-index:10}
+#bars i{flex:1;height:3px;border-radius:3px;background:rgba(248,248,212,.18);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:var(--gold)}
+#bars i.full b{width:100%}
+#top{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:16px;right:16px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.3em;color:var(--gold);z-index:10}
+.card{position:absolute;inset:0;padding:90px 26px calc(70px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(26px) scale(.98);transition:opacity .55s ease,transform .55s ease,visibility .55s}
+.card.on{opacity:1;visibility:visible;transform:none}
+.card.off{transform:translateY(-26px) scale(.98)}
+.k{font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+h1,h2{font-family:Fraunces,serif;font-weight:800;line-height:1.02}
+h1{font-size:clamp(46px,15vw,76px)}
+h2{font-size:clamp(34px,10.5vw,52px)}
+.gold{background:linear-gradient(100deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.s{margin-top:18px;color:var(--mut);font-size:16px;line-height:1.5;max-width:30ch}
+.big{font-family:Fraunces,serif;font-weight:800;font-size:clamp(120px,42vw,200px);line-height:.9}
+.card.on .rise>*{animation:rise .7s both}
+.card.on .rise>*:nth-child(2){animation-delay:.12s}.card.on .rise>*:nth-child(3){animation-delay:.24s}.card.on .rise>*:nth-child(4){animation-delay:.36s}.card.on .rise>*:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.list{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid rgba(212,175,55,.28);border-radius:16px;background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(212,175,55,.02));text-decoration:none;color:inherit;opacity:0;animation:rise .6s forwards}
+.row .n{font-family:Fraunces,serif;font-weight:800;color:var(--gold);font-size:20px;width:28px}
+.row .t{font-weight:600;font-size:16px}
+.row .d{font-size:13px;color:var(--mut);margin-top:2px}
+.row .go{margin-left:auto;color:var(--gold);font-size:18px}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px;align-items:end;height:200px}
+.m{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+.m .bar{width:100%;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d14);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;min-height:44px;font-family:Fraunces,serif;font-weight:800;color:#000;font-size:22px}
+.m span{font-size:12px;letter-spacing:.2em;color:var(--mut)}
+.quote{font-family:Fraunces,serif;font-size:clamp(26px,8vw,38px);line-height:1.2;font-weight:600}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.btn{font:600 16px Inter;border-radius:999px;padding:16px 22px;text-align:center;text-decoration:none;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer}
+.btn.p{background:linear-gradient(100deg,var(--gold),var(--gold2));color:#000;border:0}
+#uni{position:absolute;left:0;right:0;top:250px;bottom:170px;width:100%;height:calc(100% - 420px);z-index:11;touch-action:none}
+#cap{position:absolute;left:26px;right:26px;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center;z-index:11;min-height:50px}
+#cap b{display:block;font-family:Fraunces,serif;font-size:24px;color:var(--gold2)}#cap span{font-size:13px;color:var(--mut)}
+.hint{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.25em;color:rgba(155,149,119,.7);z-index:10}
+.foot{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-family:Fraunces,serif;font-weight:800;letter-spacing:.5em;font-size:13px;color:rgba(212,175,55,.55);padding-left:.5em;z-index:10}
+.tap{position:absolute;top:60px;bottom:120px;z-index:9}
+#tl{left:0;width:32%}#tr{right:0;width:68%}
+.card a,.card button{position:relative;z-index:11}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas><div class="glow"></div>
+
+<div id="intro">
+  <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70"/><text class="d" x="75" y="96" text-anchor="middle">D</text></svg>
+  <div class="t">DOOMSAGE</div>
+  <div class="y">Wrapped 2026</div>
+</div>
+
+<div id="app"><div id="stage">
+  <div id="bars"></div>
+  <div id="top"><span>DOOMSAGE</span><span>2026</span></div>
+  <div class="tap" id="tl"></div><div class="tap" id="tr"></div>
+
+  <section class="card" data-ms="5500">
+    <div class="rise">
+      <div class="k">Kunal Dewangan presents</div>
+      <h1>Your year,<br><span class="gold">built.</span></h1>
+      <p class="s">Everything you shipped in 2026, in one story. Tap to move on.</p>
+    </div>
+  </section>
+
+  <section class="card" data-ms="5500">
+    <div class="rise">
+      <div class="k">This year you shipped</div>
+      <div class="big gold" id="count">0</div>
+      <h2>things people can use.</h2>
+      <p class="s">Sites, apps, tools and a home cloud. Not slides. Real, working builds.</p>
+    </div>
+  </section>
+
+  <section class="card" data-ms="7500">
+    <div class="rise">
+      <div class="k">Websites</div>
+      <h2>Made to look<br><span class="gold">expensive.</span></h2>
+      <div class="list" id="l-sites"></div>
+    </div>
+  </section>
+
+  <section class="card" data-ms="7500">
+    <div class="rise">
+      <div class="k">Apps and tools</div>
+      <h2>Then you<br><span class="gold">went deeper.</span></h2>
+      <div class="list" id="l-apps"></div>
+    </div>
+  </section>
+
+  <section class="card" data-ms="7000">
+    <div class="rise">
+      <div class="k">The one that mattered</div>
+      <div class="quote">You found a flaw in a platform holding student data. You reported it the right way.<br><span class="gold">They fixed it.</span></div>
+      <p class="s">Avanti Fellows, October 2026. The responsible disclosure, written up in full on doomsage.in.</p>
+    </div>
+  </section>
+
+  <section class="card" data-ms="6500">
+    <div class="rise">
+      <div class="k">Your own cloud</div>
+      <h2>An old PC became<br><span class="gold">a server.</span></h2>
+      <p class="s">Files, photos, a backend and a progress board, all running from home and open from anywhere.</p>
+    </div>
+  </section>
+
+  <section class="card" data-ms="7000">
+    <div class="rise">
+      <div class="k">Month by month</div>
+      <h2>Never <span class="gold">slowed down.</span></h2>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+
+  <section class="card" data-ms="9000" style="justify-content:flex-start;padding-top:96px">
+    <div class="rise">
+      <div class="k">Your universe</div>
+      <h2>Every build is<br><span class="gold">a star.</span></h2>
+    </div>
+    <canvas id="uni"></canvas>
+    <div id="cap"><b></b><span></span></div>
+  </section>
+
+  <section class="card" data-ms="0">
+    <div class="rise">
+      <div class="k">And next?</div>
+      <h1>Still<br><span class="gold">building.</span></h1>
+      <div class="btns">
+        <button class="btn p" id="share">Share this story</button>
+        <a class="btn" href="https://doomsage.in" target="_blank" rel="noopener">Visit doomsage.in</a>
+        <button class="btn" id="replay">Watch again</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">DOOMSAGE</div>
+  <div class="hint" id="hint">TAP TO CONTINUE</div>
+</div></div>
+
+<script>
+const BUILDS=[
+ {m:'Sep',c:'site',n:'Design Catalogue',d:'8 UI styles, each a playground of live components',u:'https://doomsage-design-catalogue.vercel.app/'},
+ {m:'Oct',c:'site',n:'Avanti Cuttack Guide',d:'A full guide with scroll-driven photo reels',u:'https://avanti-cuttack.vercel.app/'},
+ {m:'Oct',c:'tool',n:'Link Shortener',d:'Free for everyone, no login',u:'https://link.doomsage.in/'},
+ {m:'Oct',c:'site',n:'AURA Music',d:'Song previews on a living gradient',u:'https://aura-music-self.vercel.app/'},
+ {m:'Oct',c:'site',n:'DoomNest',d:'Your own app store, Play Store style',u:'https://doomnest.doomsage.in/'},
+ {m:'Oct',c:'app',n:'Doomloader',d:'Your own Android video downloader'},
+ {m:'Oct',c:'site',n:'Doomsage Web Solutions',d:'Custom, mobile-first sites for small businesses',u:'https://doomsage.in/'},
+ {m:'Nov',c:'app',n:'Doomvisible',d:'A WhatsApp group reader that stays quiet'},
+ {m:'Nov',c:'cloud',n:'DoomCloud',d:'A personal cloud on a home server'},
+ {m:'Nov',c:'site',n:'Public Dashboard',d:'Everything live, on one page',u:'https://doomsage.in/dashboard'},
+ {m:'Nov',c:'tool',n:'Mission Control',d:'A live progress board for every build'},
+ {m:'Dec',c:'tool',n:'DoomCodes',d:'Run Python scripts right in the browser'},
+ {m:'Dec',c:'site',n:'DoomTryOn',d:'Virtual try-on, phone first',u:'https://doomtryon.vercel.app/'}
+];
+const $=s=>document.querySelector(s);
+// counts
+$('#count').dataset.to=BUILDS.length;
+function row(b,i,delay){const el=document.createElement(b.u?'a':'div');el.className='row';if(b.u){el.href=b.u;el.target='_blank';el.rel='noopener'}
+ el.style.animationDelay=delay+'s';
+ el.innerHTML='<div class="n">'+String(i).padStart(2,'0')+'</div><div><div class="t">'+b.n+'</div><div class="d">'+b.d+'</div></div>'+(b.u?'<div class="go">&#8599;</div>':'');return el}
+const sites=BUILDS.filter(b=>b.c==='site').slice(0,5),apps=BUILDS.filter(b=>['app','tool','cloud'].includes(b.c)).slice(0,5);
+sites.forEach((b,i)=>$('#l-sites').appendChild(row(b,i+1,.5+i*.2)));
+apps.forEach((b,i)=>$('#l-apps').appendChild(row(b,i+1,.5+i*.2)));
+const MS=['Sep','Oct','Nov','Dec'],cnt=MS.map(m=>BUILDS.filter(b=>b.m===m).length),mx=Math.max(...cnt);
+MS.forEach((m,i)=>{const d=document.createElement('div');d.className='m';d.innerHTML='<div class="bar" data-h="'+Math.round(cnt[i]/mx*100)+'">'+cnt[i]+'</div><span>'+m.toUpperCase()+'</span>';$('#months').appendChild(d)});
+// story engine
+const cards=[...document.querySelectorAll('.card')],bars=$('#bars');
+cards.forEach(()=>bars.appendChild(document.createElement('i')).appendChild(document.createElement('b')));
+let cur=-1,t0=0,raf=0,paused=false,elapsed=0;
+function show(i){
+ i=Math.max(0,Math.min(cards.length-1,i));
+ cards.forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('off',j<i)});
+ [...bars.children].forEach((b,j)=>{b.classList.toggle('full',j<i);b.firstChild.style.width=j<i?'100%':'0'});
+ cur=i;elapsed=0;t0=performance.now();
+ $('#hint').style.opacity=i===cards.length-1?0:1;
+ if(i===1)countUp();
+ document.querySelectorAll('.bar').forEach(b=>b.style.height=i===6?b.dataset.h*.62+'%':'0');
+ cancelAnimationFrame(raf);loop();
+}
+function loop(){
+ raf=requestAnimationFrame(function f(now){
+  const ms=+cards[cur].dataset.ms;
+  if(!paused){elapsed+=now-t0}t0=now;
+  if(ms>0){bars.children[cur].firstChild.style.width=Math.min(100,elapsed/ms*100)+'%';
+   if(elapsed>=ms){show(cur+1);return}}
+  raf=requestAnimationFrame(f);
+ });
+}
+function countUp(){const el=$('#count'),to=+el.dataset.to,s=performance.now();(function f(n){const p=Math.min(1,(n-s)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}
+$('#tr').onclick=()=>show(cur+1);$('#tl').onclick=()=>show(cur-1);
+['touchstart','mousedown'].forEach(e=>{$('#stage').addEventListener(e,ev=>{if(ev.target.closest('a,button'))return;paused=true},{passive:true})});
+['touchend','touchcancel','mouseup'].forEach(e=>addEventListener(e,()=>paused=false));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+$('#replay').onclick=()=>show(0);
+$('#share').onclick=async()=>{const d={title:'Doomsage Wrapped 2026',text:'Everything Kunal Dewangan built in 2026.',url:location.href};
+ try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);$('#share').textContent='Link copied'}}catch(e){}};
+// intro (once per session)
+const skip=sessionStorage.getItem('dw')||/skipintro/.test(location.search);
+function start(){$('#intro').classList.add('done');show(0);sessionStorage.setItem('dw','1')}
+if(skip){$('#intro').style.display='none';show(+location.hash.slice(1)||0)}else setTimeout(start,3000);
+
+// universe
+(function(){const c=$('#uni'),x=c.getContext('2d');let w,h,N=[],sel=0,auto=1,T=0;
+ function sz(){const r=c.getBoundingClientRect();w=c.width=r.width*2;h=c.height=r.height*2;
+  N=BUILDS.map((b,i)=>{const a=i*2.399+.6,rad=(.16+.84*Math.sqrt((i+.5)/BUILDS.length))*.46;return {x:w/2+Math.cos(a)*rad*w*1.0,y:h/2+Math.sin(a)*rad*h*1.0,b}})}
+ function pick(i){sel=i;const b=BUILDS[i];$('#cap b').textContent=b.n;$('#cap span').textContent=b.m+' 2026 · '+b.d}
+ c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*2,py=(e.clientY-r.top)*2;let bi=0,bd=1e9;N.forEach((n,i)=>{const d=(n.x-px)**2+(n.y-py)**2;if(d<bd){bd=d;bi=i}});auto=0;pick(bi)});
+ setInterval(()=>{if(auto&&cur===7)pick((sel+1)%BUILDS.length)},1100);
+ function dr(){T+=.02;if(!w||c.getBoundingClientRect().width*2!==w)sz();x.clearRect(0,0,w,h);
+  x.strokeStyle='rgba(212,175,55,.28)';x.lineWidth=2;x.beginPath();N.forEach((n,i)=>i?x.lineTo(n.x,n.y):x.moveTo(n.x,n.y));x.stroke();
+  N.forEach((n,i)=>{const on=i===sel,p=.5+.5*Math.sin(T*2+i),r=(on?15:7)+p*3;
+   const g=x.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3.2);g.addColorStop(0,'rgba(243,215,122,'+(on?.9:.5)+')');g.addColorStop(1,'rgba(212,175,55,0)');
+   x.fillStyle=g;x.beginPath();x.arc(n.x,n.y,r*3.2,0,7);x.fill();x.fillStyle=on?'#fff6c8':'#D4AF37';x.beginPath();x.arc(n.x,n.y,r*.55,0,7);x.fill();
+   if(on){x.strokeStyle='rgba(248,248,212,.6)';x.lineWidth=2;x.beginPath();x.arc(n.x,n.y,r*1.6,0,7);x.stroke()}});
+  requestAnimationFrame(dr)}
+ pick(0);dr();
+})();
+// gold dust
+const cv=$('#dust'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+rs();addEventListener('resize',rs);
+for(let i=0;i<46;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.00022+.00006,a:Math.random()*.6+.2});
+(function d(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v*16;if(p.y<0){p.y=1;p.x=Math.random()}
+ cx.beginPath();cx.fillStyle='rgba(212,175,55,'+p.a+')';cx.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,7);cx.fill()});requestAnimationFrame(d)})();
+</script>
+</body>
+</html>
